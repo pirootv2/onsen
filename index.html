@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="心ほどける温泉時間を、かんたん予約。湯めぐり予約のデモサイトです。">
+  <title>湯めぐり - 温泉予約</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="湯めぐり ホーム">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">湯めぐり<small>ONSEN RESERVATION</small></span>
+      </a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a href="#home" class="nav-link active">温泉を探す</a>
+        <a href="#howto" class="nav-link">ご利用方法</a>
+      </nav>
+      <div class="header-actions" id="headerActions">
+        <button class="button button-outline button-small" id="loginButton">Googleでログイン</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A MOMENT TO UNWIND</p>
+          <h1>いつもの毎日に、<br><em>湯けむり</em>のごほうびを。</h1>
+          <p class="hero-description">静かな山あい、やわらかな湯ざわり。<br>心と身体をほどく温泉時間を見つけよう。</p>
+          <a href="#onsenList" class="button button-dark">温泉を見つける <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-label="山あいの露天風呂をイメージしたイラスト">
+          <div class="sun"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="steam steam-one"></div><div class="steam steam-two"></div><div class="steam steam-three"></div>
+          <div class="bath-water"></div>
+          <div class="hero-caption"><span>01 / こころをほどく</span><span>QUIET MOMENTS</span></div>
+        </div>
+        <div class="hero-side-note">SLOW DOWN, SOAK IN.</div>
+      </section>
+
+      <section class="intro-strip">
+        <div><span class="intro-number">01</span><span>お気に入りの湯を見つける</span></div>
+        <div><span class="intro-number">02</span><span>日時と人数を選んで予約</span></div>
+        <div><span class="intro-number">03</span><span>あとは当日を楽しむだけ</span></div>
+      </section>
+
+      <section class="onsen-section section-wrap" id="onsenList">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR FAVORITE</p>
+            <h2>今日の気分で、<br class="mobile-only">湯を選ぶ。</h2>
+          </div>
+          <p class="section-lead">日常から少し離れて、<br>自分をいたわるひとときを。</p>
+        </div>
+        <div class="filter-row">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="onsenSearch" type="search" placeholder="温泉名・特徴で検索" autocomplete="off"></label>
+          <div class="filter-chips" id="filterChips" aria-label="温泉の特徴で絞り込み">
+            <button class="chip active" data-filter="all">すべて</button>
+            <button class="chip" data-filter="露天風呂">露天風呂</button>
+            <button class="chip" data-filter="貸切風呂">貸切風呂</button>
+            <button class="chip" data-filter="自然">自然に囲まれた</button>
+          </div>
+        </div>
+        <div class="onsen-grid" id="onsenGrid">
+          <div class="loading-card">温泉情報を読み込んでいます…</div>
+        </div>
+        <p class="sample-notice">※現在表示されている施設・料金・写真表現は、動作確認用のサンプルです。実在施設の予約には使用できません。</p>
+      </section>
+
+      <section class="feature-band" id="howto">
+        <div class="feature-image">
+          <div class="feature-moon"></div><div class="feature-tree tree-a"></div><div class="feature-tree tree-b"></div>
+          <div class="feature-pool"></div><span class="feature-image-label">A LITTLE ESCAPE</span>
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">HOW TO BOOK</p>
+          <h2>予約は、<br>思い立ったその日に。</h2>
+          <div class="step-list">
+            <div class="step"><span>01</span><div><strong>Googleアカウントでログイン</strong><p>いつものGoogleアカウントで、かんたんに。</p></div></div>
+            <div class="step"><span>02</span><div><strong>施設・日時・人数を選ぶ</strong><p>行きたい温泉と希望の時間を選択します。</p></div></div>
+            <div class="step"><span>03</span><div><strong>予約内容を確認</strong><p>マイページから予約状況をいつでも確認できます。</p></div></div>
+          </div>
+          <p class="feature-footnote">予約リクエストを送信すると、管理者が内容を確認して予約を確定します。</p>
+        </div>
+      </section>
+
+      <section class="account-section section-wrap" id="myAccount" hidden>
+        <div class="section-heading account-heading">
+          <div><p class="eyebrow">MY PAGE</p><h2>あなたの予約</h2></div>
+          <div id="signedInProfile" class="signed-in-profile"></div>
+        </div>
+        <div id="myBookings" class="my-bookings"><p class="empty-state">予約情報を読み込んでいます…</p></div>
+      </section>
+    </main>
+
+    <section id="adminView" class="admin-view" hidden></section>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">湯めぐり<small>ONSEN RESERVATION</small></span></a>
+      <p>今日の疲れに、ちょうどいい湯を。</p>
+      <div class="footer-bottom"><span>© 2026 YUMEGURI</span><span>DEMO RESERVATION SERVICE</span></div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" data-close-modal aria-label="閉じる">×</button>
+      <p class="eyebrow">MAKE A RESERVATION</p>
+      <h2 id="bookingTitle">温泉を予約する</h2>
+      <div id="bookingFacility" class="booking-facility"></div>
+      <form id="bookingForm" class="booking-form">
+        <input type="hidden" id="bookingOnsenId">
+        <label>利用日<input type="date" id="bookingDate" required></label>
+        <div class="form-grid">
+          <label>希望時間<select id="bookingTime" required><option value="10:00">10:00</option><option value="12:00">12:00</option><option value="14:00">14:00</option><option value="16:00">16:00</option></select></label>
+          <label>人数<select id="bookingGuests" required><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option><option value="7">7名</option><option value="8">8名</option></select></label>
+        </div>
+        <label>ご要望・連絡事項 <span class="optional">任意</span><textarea id="bookingNote" rows="3" maxlength="500" placeholder="アレルギーやご要望など（500文字まで）"></textarea></label>
+        <div class="booking-user" id="bookingUser"></div>
+        <p class="form-hint">送信後は「受付済み」となります。施設側で確認後、予約が確定します。</p>
+        <button class="button button-dark button-full" type="submit" id="submitBooking">予約リクエストを送信 <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" data-close-modal aria-label="閉じる">×</button>
+      <div class="login-symbol">湯</div>
+      <p class="eyebrow">WELCOME TO YUMEGURI</p>
+      <h2 id="loginTitle">湯めぐりへようこそ。</h2>
+      <p>ログインすると、温泉の予約や予約状況の確認ができます。</p>
+      <button class="button google-button button-full" id="modalLoginButton"><span class="google-g">G</span> Googleアカウントでログイン</button>
+      <p class="login-small">ログインすることで、アカウント情報が予約管理のために保存されます。</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

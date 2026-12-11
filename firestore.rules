@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // firebase-config.js の ADMIN_UID と同じUIDを設定してください。
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'z50ftowUcMa8psmj1jmjEYZR7nL2';
+    }
+
+    // ログインした本人は自分のプロフィールだけ取得・作成・更新できます。
+    // 管理者だけが全プロフィールを一覧表示・削除できます。
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL',
+          'createdAt', 'updatedAt', 'lastLoginAt'
+        ]);
+
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'email', 'photoURL', 'updatedAt', 'lastLoginAt'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    // 予約者は自分の予約だけ閲覧でき、本人による変更はキャンセルのみ。
+    // 管理者は全予約の閲覧・ステータス変更・削除ができます。
+    match /bookings/{bookingId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll([
+          'uid', 'userName', 'userEmail', 'onsenId', 'onsenName', 'date',
+          'time', 'guests', 'note', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'userName', 'userEmail', 'onsenId', 'onsenName', 'date',
+          'time', 'guests', 'note', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.userName is string
+        && request.resource.data.userEmail is string
+        && request.resource.data.onsenId in ['komorebi', 'shizuku', 'tsukimi']
+        && request.resource.data.onsenName is string
+        && request.resource.data.date is string
+        && request.resource.data.time in ['10:00', '12:00', '14:00', '16:00']
+        && request.resource.data.guests is int
+        && request.resource.data.guests >= 1
+        && request.resource.data.guests <= 8
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.status == 'received';
+
+      allow read: if signedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow update: if (
+          isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['received', 'confirmed', 'cancelled']
+        ) || (
+          signedIn()
+          && resource.data.uid == request.auth.uid
+          && resource.data.status in ['received', 'confirmed']
+          && request.resource.data.status == 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        );
+
+      allow delete: if isAdmin();
+    }
+  }
+}
